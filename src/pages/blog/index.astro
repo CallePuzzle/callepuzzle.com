@@ -29,17 +29,21 @@ const posts = (await getCollection("blog")).sort(
     <section class="z-0 flex flex-wrap justify-center">
         {
             posts.map((post) => (
-                <div class="card bg-base-100 image-full w-96 p-4 shadow-sm">
+                <div
+                    class:list={[
+                        "card w-96 shadow-sm",
+                        post.data.image ? "image-full" : "bg-base-100",
+                    ]}
+                >
                     {post.data.image && (
-                        <div class="grid max-h-full max-w-full content-center">
+                        <figure>
                             <Image
                                 width={720}
                                 height={360}
                                 src={post.data.image}
                                 alt={post.data.title}
-                                class="max-h-48 rounded-2xl"
                             />
-                        </div>
+                        </figure>
                     )}
                     <div class="card-body">
                         <h2 class="card-title">
